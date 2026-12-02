@@ -3,92 +3,332 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="TecnoMarket - Plataforma Multiplataforma de Hardware y Componentes con soporte PWA, Render API y Firebase." />
-  <meta name="theme-color" content="#0ea5e9" />
-  <title>TecnoMarket Pro | Hardware & Cloud PWA</title>
+  <meta name="description" content="Tienda especializada en hardware, GPUs, procesadores, monitores OLED y periféricos gaming en TecnoMarket." />
+  <meta name="theme-color" content="#060b16" />
+  <title>TecnoMarket | Hardware & Tecnología de Alto Rendimiento</title>
 
-  <!-- Configuración PWA -->
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Barra Superior estilo App de Escritorio / Dashboard -->
-  <header class="topbar">
-    <div class="topbar-brand">
-      <div class="brand-logo" aria-hidden="true">⚡</div>
-      <div>
-        <div class="brand-title-row">
-          <h1>TecnoMarket</h1>
-          <span class="brand-tag">PWA Desktop v2.0</span>
+  <!-- PANTALLA DE ACCESO -->
+  <main id="auth-screen" class="auth-screen">
+    <div class="tech-grid-bg" aria-hidden="true"></div>
+    <section class="auth-intro">
+      <a class="auth-brand" href="./index.html">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </span>
+        <span>TecnoMarket</span>
+      </a>
+      <span class="eyebrow">INGENIERÍA EN HARDWARE · PERÚ</span>
+      <h1>Tu próximo setup de alto rendimiento empieza aquí.</h1>
+      <p>Tarjetas gráficas RTX y Radeon, procesadores de última generación, monitores OLED 240Hz y periféricos diseñados para rendir al máximo.</p>
+      <div class="auth-benefits">
+        <div class="benefit-pill">
+          <span class="benefit-dot"></span>
+          <span>Catálogo curado de hardware original</span>
         </div>
-        <p class="brand-subtitle">Arquitectura Híbrida .NET 10 Render + Firebase Cloud</p>
+        <div class="benefit-pill">
+          <span class="benefit-dot"></span>
+          <span>Stock en tiempo real y soporte offline PWA</span>
+        </div>
+        <div class="benefit-pill">
+          <span class="benefit-dot"></span>
+          <span>Acceso rápido guardado en tu dispositivo</span>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="topbar-status">
-      <div class="status-pill" id="conexion-badge" title="Estado de red del dispositivo">
-        <span class="status-dot"></span>
-        <span id="conexion-texto">Online</span>
-      </div>
-      <div class="status-pill status-api" id="api-badge" title="Estado del Backend en Render">
-        <span>API Render: <strong id="api-latencia">Conectando...</strong></span>
-      </div>
-      <div class="status-pill status-firebase" id="firebase-badge" title="Estado de Cloud Firestore">
-        <span>Firestore: <strong id="firebase-estado">Listo</strong></span>
-      </div>
-    </div>
+    <section class="auth-panel" aria-labelledby="auth-title">
+      <p class="eyebrow">ACCESO A TECNOMARKET</p>
+      <h2 id="auth-title">Inicia sesión</h2>
+      <p id="auth-description" class="auth-description">Ingresa a tu cuenta para explorar el catálogo y gestionar tus pedidos.</p>
 
-    <div class="topbar-actions">
-      <button id="btn-instalar-pwa" class="btn btn-install" type="button" style="display: none;">
-        📲 Instalar App en Escritorio
-      </button>
-      <button id="btn-sincronizar" class="btn btn-outline" type="button" title="Sincronizar con Render y Caché">
-        🔄 Sincronizar
-      </button>
-      <button id="btn-abrir-carrito" class="btn btn-primary" type="button">
-        🛒 Carrito <span id="carrito-contador" class="counter-badge">0</span>
-      </button>
+      <div class="auth-switch" role="group" aria-label="Tipo de acceso">
+        <button class="auth-mode active" data-auth-mode="login" type="button">Iniciar sesión</button>
+        <button class="auth-mode" data-auth-mode="register" type="button">Crear cuenta</button>
+      </div>
+
+      <form id="form-auth" class="tech-form auth-form">
+        <div id="auth-name-group" class="form-group hidden">
+          <label for="auth-name">Nombre completo</label>
+          <input type="text" id="auth-name" placeholder="Ej. Carlos Mendoza" autocomplete="name" maxlength="80" />
+        </div>
+        <div class="form-group">
+          <label for="auth-email">Correo electrónico</label>
+          <input type="email" id="auth-email" placeholder="nombre@correo.com" autocomplete="email" maxlength="254" required />
+        </div>
+        <div class="form-group">
+          <label for="auth-password">Contraseña</label>
+          <div class="password-field">
+            <input type="password" id="auth-password" placeholder="••••••••" autocomplete="current-password" minlength="8" required />
+            <button id="btn-toggle-password" class="password-toggle" type="button" aria-label="Mostrar u ocultar contraseña">Ver</button>
+          </div>
+          <small id="auth-password-hint" class="field-hint">Mínimo 8 caracteres.</small>
+        </div>
+        <p id="auth-error" class="auth-error" role="alert"></p>
+        <button id="btn-auth-submit" class="btn btn-primary btn-block auth-submit" type="submit">Entrar a mi cuenta</button>
+      </form>
+      <p class="auth-local-note">Tus credenciales se protegen localmente con PBKDF2 SHA-256 en este navegador.</p>
+    </section>
+  </main>
+
+  <!-- BARRA SUPERIOR ADAPTATIVA (CLIENTE / ADMIN) -->
+  <header id="app-topbar" class="topbar hidden">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1>TecnoMarket</h1>
+            <span class="brand-tag">HARDWARE STORE</span>
+          </div>
+          <p class="brand-subtitle">Componentes y periféricos de alto rendimiento</p>
+        </div>
+      </div>
+
+      <!-- Telemetría visible solo para Administrador -->
+      <div id="topbar-status" class="topbar-status hidden">
+        <div class="status-pill" id="conexion-badge" title="Estado de red del dispositivo">
+          <span class="status-dot"></span>
+          <span id="conexion-texto">Online</span>
+        </div>
+        <div class="status-pill status-api" id="api-badge" title="Estado del Backend en Render">
+          <span>API: <strong id="api-latencia">Conectando...</strong></span>
+        </div>
+        <div class="status-pill status-firebase" id="firebase-badge" title="Proyecto Cloud Firestore">
+          <span>Cloud: <strong id="firebase-estado">Listo</strong></span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-cambiar-vista" class="btn btn-outline hidden" type="button">Ver tienda</button>
+        <button id="btn-instalar-pwa" class="btn btn-install" type="button" style="display: none;">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Instalar App</span>
+        </button>
+        <button id="btn-sincronizar" class="btn btn-outline hidden" type="button" title="Sincronizar catálogo">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          <span class="hide-sm">Sincronizar</span>
+        </button>
+        <button id="btn-abrir-carrito" class="btn btn-primary" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="hide-xs">Carrito</span>
+          <span id="carrito-contador" class="counter-badge">0</span>
+        </button>
+        <div class="account-chip" title="Cuenta activa">
+          <span id="cuenta-avatar" class="account-avatar">TM</span>
+          <span id="cuenta-actual" class="account-label"></span>
+        </div>
+        <button id="btn-cerrar-sesion" class="btn btn-ghost btn-logout" type="button" title="Cerrar sesión">Salir</button>
+      </div>
     </div>
   </header>
 
-  <!-- Contenedor Principal -->
-  <main class="dashboard-shell">
-    <!-- Cinta de Indicadores KPI (Inspirado en panel de gestión del docente, con diseño propio) -->
-    <section class="kpi-strip" aria-label="Indicadores del sistema">
-      <article class="kpi-card">
-        <span class="kpi-label">Productos en Catálogo</span>
-        <strong class="kpi-value" id="kpi-total-productos">0</strong>
-        <span class="kpi-foot" id="kpi-categorias-activas">4 categorías activas</span>
+  <!-- ESCAPARATE DE CLIENTES -->
+  <main id="storefront" class="storefront hidden">
+    <section class="store-hero">
+      <div class="tech-grid-bg" aria-hidden="true"></div>
+      <div class="store-hero-copy">
+        <span class="eyebrow">ARMA · ACTUALIZA · DOMINA</span>
+        <h1>Potencia real.<br /><span>Hardware sin límites.</span></h1>
+        <p>Equipa tu PC con componentes seleccionados para gaming competitivo, creación 3D y desarrollo profesional. Garantía oficial y entrega rápida.</p>
+        <div class="hero-cta-row">
+          <a class="btn btn-primary btn-lg hero-cta" href="#tienda-productos">
+            Explorar catálogo
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a class="btn btn-outline btn-lg" href="#tienda-ofertas">Ver ofertas</a>
+        </div>
+        <div class="hero-metrics">
+          <div><strong id="hero-stat-productos">10+</strong><span>Componentes en stock</span></div>
+          <div><strong>24m</strong><span>Garantía directa</span></div>
+          <div><strong>100%</strong><span>Hardware original</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-glow"></div>
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-chip">
+          <span class="chip-pins-top"></span>
+          <span class="chip-brand">TM</span>
+          <strong>NEXT-GEN<br />HARDWARE</strong>
+          <span class="chip-pins-bottom"></span>
+        </div>
+        <div class="floating-spec spec-one"><span>RTX 4070</span><small>DLSS 3.5</small></div>
+        <div class="floating-spec spec-two"><span>240Hz</span><small>0.03ms OLED</small></div>
+        <div class="floating-spec spec-three"><span>DDR5</span><small>6000 MHz</small></div>
+      </div>
+    </section>
+
+    <section class="store-perks" aria-label="Beneficios de TecnoMarket">
+      <article>
+        <span class="perk-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+        </span>
+        <div><strong>Componentes certificados</strong><small>Marcas líderes con garantía oficial</small></div>
       </article>
-      <article class="kpi-card">
-        <span class="kpi-label">Unidades en Stock</span>
-        <strong class="kpi-value" id="kpi-total-stock">0</strong>
-        <span class="kpi-foot">Inventario disponible</span>
+      <article>
+        <span class="perk-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </span>
+        <div><strong>Despacho ágil</strong><small>Envíos seguros a todo el país</small></div>
       </article>
-      <article class="kpi-card">
-        <span class="kpi-label">Valorización de Inventario</span>
-        <strong class="kpi-value" id="kpi-valor-inventario">S/ 0.00</strong>
-        <span class="kpi-foot">Moneda local (PEN)</span>
+      <article>
+        <span class="perk-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <div><strong>Compra protegida</strong><small>Asesoría técnica de compatibilidad</small></div>
       </article>
-      <article class="kpi-card">
-        <span class="kpi-label">Pedidos Registrados</span>
-        <strong class="kpi-value" id="kpi-total-pedidos">0</strong>
-        <span class="kpi-foot" id="kpi-modo-almacenamiento">Persistencia Híbrida</span>
+      <article>
+        <span class="perk-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </span>
+        <div><strong>Catálogo offline PWA</strong><small>Consulta tu carrito incluso sin red</small></div>
       </article>
     </section>
 
-    <!-- Navegación de Vistas (Tabs) -->
+    <section id="tienda-ofertas" class="store-promos-section">
+      <div class="store-section-heading compact">
+        <div>
+          <span class="eyebrow">PROMOCIONES VIGENTES</span>
+          <h2>Ofertas destacadas</h2>
+        </div>
+      </div>
+      <div id="store-promos-strip" class="store-promos-strip"></div>
+    </section>
+
+    <section id="tienda-productos" class="store-products">
+      <div class="store-section-heading">
+        <div>
+          <span class="eyebrow">CATÁLOGO DE HARDWARE</span>
+          <h2>Explora nuestros productos</h2>
+        </div>
+        <div class="store-controls">
+          <label class="store-search">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="input-store-buscar" type="search" placeholder="Buscar GPU, Ryzen, OLED, DDR5..." aria-label="Buscar productos en la tienda" />
+          </label>
+          <select id="select-store-orden" class="store-sort" aria-label="Ordenar productos">
+            <option value="destacados">Destacados</option>
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+            <option value="nombre-asc">Nombre: A - Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="store-category-chips" id="store-categorias" aria-label="Filtrar productos por categoría">
+        <button class="store-chip active" data-store-cat="Todas" type="button">Todo</button>
+        <button class="store-chip" data-store-cat="Tarjetas Gráficas" type="button">Tarjetas Gráficas</button>
+        <button class="store-chip" data-store-cat="Procesadores" type="button">Procesadores</button>
+        <button class="store-chip" data-store-cat="Monitores" type="button">Monitores</button>
+        <button class="store-chip" data-store-cat="Memorias RAM" type="button">Memorias RAM</button>
+        <button class="store-chip" data-store-cat="Almacenamiento" type="button">Almacenamiento</button>
+        <button class="store-chip" data-store-cat="Periféricos" type="button">Periféricos</button>
+        <button class="store-chip" data-store-cat="Laptops" type="button">Laptops</button>
+      </div>
+
+      <div id="store-grid-productos" class="store-product-grid" aria-live="polite"></div>
+    </section>
+
+    <footer class="store-footer">
+      <div class="footer-brand">
+        <a class="auth-brand" href="./index.html">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+          <span>TecnoMarket</span>
+        </a>
+        <p>Hardware de precisión para gamers, creadores e ingenieros.</p>
+      </div>
+      <span class="footer-copy">© 2026 TecnoMarket · Plataforma PWA de Tecnología y Hardware</span>
+    </footer>
+  </main>
+
+  <!-- PANEL DE ADMINISTRACIÓN -->
+  <main id="admin-dashboard" class="dashboard-shell hidden">
+    <section class="admin-banner">
+      <div>
+        <span class="eyebrow">PANEL DE ADMINISTRACIÓN</span>
+        <h2>Gestión de Inventario y Operaciones</h2>
+      </div>
+      <span class="panel-badge" id="kpi-modo-almacenamiento">Persistencia Híbrida · PWA</span>
+    </section>
+
+    <section class="kpi-strip" aria-label="Indicadores del sistema">
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Productos en Catálogo</span>
+          <span class="kpi-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </span>
+        </div>
+        <strong class="kpi-value" id="kpi-total-productos">0</strong>
+        <span class="kpi-foot" id="kpi-categorias-activas">0 categorías activas</span>
+      </article>
+
+      <article class="kpi-card kpi-emerald">
+        <div class="kpi-top">
+          <span class="kpi-label">Unidades en Stock</span>
+          <span class="kpi-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+        </div>
+        <strong class="kpi-value" id="kpi-total-stock">0</strong>
+        <span class="kpi-foot">Inventario disponible</span>
+      </article>
+
+      <article class="kpi-card kpi-indigo">
+        <div class="kpi-top">
+          <span class="kpi-label">Valorización Total</span>
+          <span class="kpi-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </span>
+        </div>
+        <strong class="kpi-value" id="kpi-valor-inventario">S/ 0.00</strong>
+        <span class="kpi-foot">Moneda local (PEN)</span>
+      </article>
+
+      <article class="kpi-card kpi-amber">
+        <div class="kpi-top">
+          <span class="kpi-label">Pedidos Registrados</span>
+          <span class="kpi-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </span>
+        </div>
+        <strong class="kpi-value" id="kpi-total-pedidos">0</strong>
+        <span class="kpi-foot">Historial sincronizado</span>
+      </article>
+    </section>
+
     <nav class="view-tabs" aria-label="Secciones de TecnoMarket">
-      <button class="tab-btn active" data-tab="vista-catalogo" type="button">🖥️ Catálogo & Inventario</button>
-      <button class="tab-btn" data-tab="vista-promociones" type="button">🔥 Promociones</button>
-      <button class="tab-btn" data-tab="vista-pedidos" type="button">📦 Historial de Pedidos</button>
+      <button class="tab-btn active" data-tab="vista-catalogo" type="button">
+        <span>Catálogo & Inventario</span>
+        <span class="tab-count" id="badge-tab-catalogo">0</span>
+      </button>
+      <button class="tab-btn" data-tab="vista-promociones" type="button">
+        <span>Promociones</span>
+        <span class="tab-count" id="badge-tab-promos">0</span>
+      </button>
+      <button class="tab-btn" data-tab="vista-pedidos" type="button">
+        <span>Historial de Pedidos</span>
+        <span class="tab-count" id="badge-tab-pedidos">0</span>
+      </button>
     </nav>
 
-    <!-- VISTA 1: CATÁLOGO E INVENTARIO (Layout de 2 columnas estilo Pro) -->
+    <!-- VISTA 1: CATÁLOGO E INVENTARIO -->
     <section id="vista-catalogo" class="view-section active">
       <div class="workspace-grid">
-        <!-- Columna Izquierda: Formulario CRUD de Hardware + Estado Cloud -->
         <aside class="panel panel-form">
           <div class="panel-header">
             <h2 id="form-titulo">Registrar Componente</h2>
@@ -112,14 +352,15 @@
               <div class="form-group">
                 <label for="prod-categoria">Categoría</label>
                 <select id="prod-categoria" required>
-                  <option value="Procesadores">Procesadores</option>
                   <option value="Tarjetas Gráficas">Tarjetas Gráficas</option>
+                  <option value="Procesadores">Procesadores</option>
+                  <option value="Monitores">Monitores</option>
+                  <option value="Memorias RAM">Memorias RAM</option>
                   <option value="Almacenamiento">Almacenamiento</option>
                   <option value="Periféricos">Periféricos</option>
                   <option value="Laptops">Laptops</option>
                 </select>
               </div>
-
               <div class="form-group">
                 <label for="prod-stock">Stock</label>
                 <input type="number" id="prod-stock" min="0" value="10" required />
@@ -128,52 +369,54 @@
 
             <div class="form-group">
               <label for="prod-precio">Precio Unitario (S/)</label>
-              <input type="number" id="prod-precio" min="1" step="0.01" placeholder="Ej. 2850.00" required />
+              <input type="number" id="prod-precio" min="1" step="0.01" placeholder="Ej. 2890.00" required />
+            </div>
+
+            <div class="form-group">
+              <label for="prod-specs">Especificaciones clave</label>
+              <input type="text" id="prod-specs" placeholder="Ej. 12GB GDDR6X · Ray Tracing · DLSS 3.5" maxlength="120" />
+            </div>
+
+            <div class="form-group">
+              <label for="prod-imagen">URL de imagen HTTPS (opcional)</label>
+              <input type="url" id="prod-imagen" placeholder="https://ejemplo.com/imagen-del-producto.jpg" />
+              <div id="prod-img-preview" class="form-img-preview hidden"></div>
             </div>
 
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary btn-block" id="btn-guardar-prod">
-                💾 Guardar Componente
-              </button>
-              <button type="button" class="btn btn-ghost btn-block" id="btn-cancelar-edicion" style="display: none;">
-                Cancelar edición
-              </button>
+              <button type="submit" class="btn btn-primary btn-block" id="btn-guardar-prod">Guardar Componente</button>
+              <button type="button" class="btn btn-ghost btn-block" id="btn-cancelar-edicion" style="display: none;">Cancelar edición</button>
             </div>
           </form>
 
-          <!-- Bloque de Diagnóstico PWA & Firebase -->
           <div class="cloud-box">
             <h3>Diagnóstico de Plataforma</h3>
             <ul class="cloud-list">
-              <li><span>Service Worker:</span> <strong id="diag-sw">Verificando...</strong></li>
-              <li><span>Modo de pantalla:</span> <strong id="diag-display">Navegador Web</strong></li>
-              <li><span>Última sincronización:</span> <strong id="diag-sync">--:--:--</strong></li>
+              <li><span>Service Worker</span> <strong id="diag-sw">Verificando...</strong></li>
+              <li><span>Modo de pantalla</span> <strong id="diag-display">Navegador Web</strong></li>
+              <li><span>Última sincronización</span> <strong id="diag-sync">--:--:--</strong></li>
             </ul>
           </div>
         </aside>
 
-        <!-- Columna Derecha: Filtros y Tarjetas de Productos -->
         <div class="panel panel-catalog">
           <div class="catalog-toolbar">
             <div class="search-box">
-              <input
-                type="search"
-                id="input-buscar"
-                placeholder="🔍 Buscar por nombre, código SKU o categoría..."
-                aria-label="Buscar componentes"
-              />
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="input-buscar" placeholder="Buscar por nombre, código SKU o categoría..." aria-label="Buscar componentes" />
             </div>
             <div class="category-chips" id="contenedor-categorias">
               <button class="chip active" data-cat="Todas" type="button">Todas</button>
-              <button class="chip" data-cat="Procesadores" type="button">Procesadores</button>
               <button class="chip" data-cat="Tarjetas Gráficas" type="button">Tarjetas Gráficas</button>
+              <button class="chip" data-cat="Procesadores" type="button">Procesadores</button>
+              <button class="chip" data-cat="Monitores" type="button">Monitores</button>
+              <button class="chip" data-cat="Memorias RAM" type="button">Memorias RAM</button>
               <button class="chip" data-cat="Almacenamiento" type="button">Almacenamiento</button>
               <button class="chip" data-cat="Periféricos" type="button">Periféricos</button>
               <button class="chip" data-cat="Laptops" type="button">Laptops</button>
             </div>
           </div>
 
-          <!-- Grid de Productos -->
           <div id="grid-productos" class="products-grid" aria-live="polite"></div>
         </div>
       </div>
@@ -202,11 +445,37 @@
     </section>
   </main>
 
-  <!-- Drawer Lateral del Carrito de Compras -->
+  <!-- MODAL DE VISTA RÁPIDA DE PRODUCTO -->
+  <div id="modal-producto" class="modal-backdrop" aria-hidden="true">
+    <article class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-prod-nombre">
+      <button id="btn-cerrar-modal-prod" class="btn-icon modal-close" type="button" aria-label="Cerrar vista rápida">✕</button>
+      <div class="product-modal-media">
+        <img id="modal-prod-img" src="" alt="" />
+      </div>
+      <div class="product-modal-body">
+        <div class="modal-badges">
+          <span id="modal-prod-cat" class="brand-tag"></span>
+          <span id="modal-prod-sku" class="sku-tag"></span>
+        </div>
+        <h2 id="modal-prod-nombre"></h2>
+        <p id="modal-prod-specs" class="modal-specs"></p>
+        <div class="modal-price-row">
+          <strong id="modal-prod-precio"></strong>
+          <span id="modal-prod-stock" class="stock-tag"></span>
+        </div>
+        <button id="btn-modal-agregar" class="btn btn-primary btn-block btn-lg" type="button">Agregar al carrito</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- DRAWER LATERAL DEL CARRITO -->
   <div id="modal-carrito" class="drawer-backdrop" aria-hidden="true">
     <aside class="drawer-panel" aria-labelledby="carrito-titulo">
       <div class="drawer-header">
-        <h2 id="carrito-titulo">🛒 Carrito de Compra</h2>
+        <div>
+          <h2 id="carrito-titulo">Carrito de Compra</h2>
+          <small class="drawer-subtitle">Revisa cantidades antes de emitir tu pedido</small>
+        </div>
         <button id="btn-cerrar-carrito" class="btn-icon" type="button" aria-label="Cerrar carrito">✕</button>
       </div>
 
@@ -215,21 +484,21 @@
       <div class="drawer-footer">
         <div class="form-group">
           <label for="cliente-nombre">Nombre del Cliente / Empresa</label>
-          <input type="text" id="cliente-nombre" placeholder="Ej. Junior Poma - Lab Sistemas" />
+          <input type="text" id="cliente-nombre" placeholder="Ej. Ana Torres - Estudio 3D" />
         </div>
         <div class="total-row">
-          <span>Total a Pagar:</span>
+          <span>Total a Pagar</span>
           <strong id="carrito-total">S/ 0.00</strong>
         </div>
         <div class="drawer-actions">
           <button id="btn-vaciar-carrito" class="btn btn-outline" type="button">Vaciar</button>
-          <button id="btn-procesar-pedido" class="btn btn-primary" type="button">✅ Emitir Pedido</button>
+          <button id="btn-procesar-pedido" class="btn btn-primary" type="button">Emitir Pedido</button>
         </div>
       </div>
     </aside>
   </div>
 
-  <!-- Contenedor de Notificaciones Toast -->
+  <!-- NOTIFICACIONES TOAST -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <script src="./dist/app.js"></script>

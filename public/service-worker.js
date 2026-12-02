@@ -1,7 +1,6 @@
-const STATIC_CACHE = 'tecnomarket-static-v1';
-const DYNAMIC_CACHE = 'tecnomarket-dynamic-v1';
+const STATIC_CACHE = 'tecnomarket-static-v4';
+const DYNAMIC_CACHE = 'tecnomarket-dynamic-v2';
 
-// Archivos base (App Shell) de TecnoMarket
 const APP_SHELL = [
   './',
   './index.html',
@@ -12,7 +11,6 @@ const APP_SHELL = [
   './icons/icon-192.png.png',
   './icons/icon-512.png.png'
 ];
-
 // 1. Instalación: precarga el App Shell en la caché estática
 self.addEventListener('install', (event) => {
   event.waitUntil(
