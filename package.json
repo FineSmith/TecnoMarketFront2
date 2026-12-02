@@ -4,7 +4,7 @@
   "description": "Frontend interactivo para la tienda virtual TecnoMarket",
   "main": "dist/app.js",
   "scripts": {
-    "build": "tsc",
+    "build": "node scripts/write-runtime-config.mjs && tsc",
     "watch": "tsc -w"
   },
   "devDependencies": {

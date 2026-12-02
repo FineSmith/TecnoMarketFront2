@@ -1,4 +1,4 @@
-const STATIC_CACHE = 'tecnomarket-static-v4';
+const STATIC_CACHE = 'tecnomarket-static-v5';
 const DYNAMIC_CACHE = 'tecnomarket-dynamic-v2';
 
 const APP_SHELL = [
@@ -6,6 +6,7 @@ const APP_SHELL = [
   './index.html',
   './offline.html',
   './styles.css',
+  './runtime-config.js',
   './dist/app.js',
   './manifest.json',
   './icons/icon-192.png.png',

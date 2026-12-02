@@ -1303,6 +1303,45 @@ h1, h2, h3 {
   align-items: start;
 }
 
+.admin-insights {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  margin-bottom: 1.4rem;
+}
+
+.admin-insights > .panel {
+  min-width: 0;
+}
+
+.admin-insights .panel-header h2,
+.admin-insights .order-item > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-stock-alerts {
+  max-height: 18rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.admin-stock-alerts::-webkit-scrollbar {
+  display: none;
+}
+
+.admin-chart-wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 220px;
+}
+
+.admin-chart-wrap canvas {
+  display: block;
+  max-width: 100%;
+}
+
 .panel {
   background: var(--bg-panel);
   border: 1px solid var(--border-subtle);
