@@ -7,7 +7,7 @@ const isLocalFrontend = window.location.protocol === 'file:' ||
 const configuredApiBaseUrl = window.TECNOMARKET_CONFIG?.apiBaseUrl?.trim();
 const API_BASE_URL = isLocalFrontend
     ? 'http://localhost:10000'
-    : configuredApiBaseUrl || 'https://tecnomarket-api.onrender.com';
+    : configuredApiBaseUrl || 'https://tecnomarket-vy27.onrender.com';
 const ADMIN_EMAIL = 'admin@gmail.com';
 const WHATSAPP_PHONE = '51999999999'; // Cambia este número por el WhatsApp real de la tienda
 const SESSION_DURATION_MS = 7 * 24 * 60 * 60 * 1000;

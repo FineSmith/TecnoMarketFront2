@@ -1,4 +1,4 @@
-const STATIC_CACHE = 'tecnomarket-static-v5';
+const STATIC_CACHE = 'tecnomarket-static-v6';
 const DYNAMIC_CACHE = 'tecnomarket-dynamic-v2';
 
 const APP_SHELL = [
